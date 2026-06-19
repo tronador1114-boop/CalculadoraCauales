@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tronador Cementación</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --accent-color: #0284c7;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-dark: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            background-color: #fafafa;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: #fff;
+        }
+
+        .result-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-box.water {
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .result-value-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .result-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .unit-select {
+            font-size: 0.85rem;
+            color: #475569;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background-color: #fff;
+            padding: 2px 6px;
+            cursor: pointer;
+            outline: none;
+            margin-top: 0.2rem;
+            transition: border-color 0.2s;
+        }
+
+        .unit-select:focus, .unit-select:hover {
+            border-color: var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Tronador Cementación</h1>
+        <p>Calculadora de Caudales Operativos</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="card">
+                <div class="card-title">Datos de Entrada</div>
+                
+                <div class="input-group">
+                    <label for="reqAgua">Requerimiento de agua (L/bolsa)</label>
+                    <input type="number" id="reqAgua" step="0.01" placeholder="Ej. 21.9" oninput="calcular()">
+                </div>
+
+                <div class="input-group">
+                    <label for="rendLechada">Rendimiento de lechada (L/bolsa)</label>
+                    <input type="number" id="rendLechada" step="0.01" placeholder="Ej. 35.8" oninput="calcular()">
+                </div>
+
+                <div class="input-group">
+                    <label for="caudalBombeo">Caudal de bombeo (bbl/min)</label>
+                    <input type="number" id="caudalBombeo" step="0.1" placeholder="Ej. 4.0" oninput="calcular()">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Resultados en Tiempo Real</div>
+                
+                <div class="result-box water">
+                    <div class="result-label">Caudal de Agua</div>
+                    <div class="result-value-container">
+                        <span class="result-value" id="resAgua">0.00</span>
+                        <select id="unitAgua" class="unit-select" onchange="calcular()">
+                            <option value="gal/min">gal/min</option>
+                            <option value="bbl/min">bbl/min</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-label">Caudal de Mezcla Seca</div>
+                    <div class="result-value-container">
+                        <span class="result-value" id="resMezcla">0.00</span>
+                        <select id="unitMezcla" class="unit-select" onchange="calcular()">
+                            <option value="lbs/min">lbs/min</option>
+                            <option value="bolsas/min">bolsas/min</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.75rem; color: #94a3b8; line-height: 1.3;">
+                    * Factor de conversión: 1 barril = 42 galones = 158.987 litros.<br>
+                    * Cálculo configurado para bolsas de 50 kg (110.31 lbs).
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Tronador Cementación - Todos los derechos reservados.
+    </footer>
+
+    <script>
+        function calcular() {
+            // Obtener valores de los inputs
+            const reqAgua = parseFloat(document.getElementById('reqAgua').value);
+            const rendLechada = parseFloat(document.getElementById('rendLechada').value);
+            const caudalBombeo = parseFloat(document.getElementById('caudalBombeo').value);
+            
+            // Constante actualizada según requerimiento (50 kg = 110.31 lbs)
+            const pesoBolsa = 110.31;
+
+            // Validar que los campos esenciales tengan números válidos y mayores a cero
+            if (!reqAgua || !rendLechada || !caudalBombeo || rendLechada <= 0) {
+                document.getElementById('resAgua').innerText = "0.00";
+                document.getElementById('resMezcla').innerText = "0.00";
+                return;
+            }
+
+            // 1. Cálculos Base de Agua
+            const caudalAguaBbl = (caudalBombeo * reqAgua) / rendLechada;
+            const caudalAguaGal = caudalAguaBbl * 42;
+
+            // 2. Cálculos Base de Mezcla Seca
+            const caudalLitrosMin = caudalBombeo * 158.987;
+            const bolsasPorMinuto = caudalLitrosMin / rendLechada;
+            const caudalMezclaLbs = bolsasPorMinuto * pesoBolsa;
+
+            // 3. Obtener las unidades seleccionadas por el usuario
+            const unitAgua = document.getElementById('unitAgua').value;
+            const unitMezcla = document.getElementById('unitMezcla').value;
+
+            // 4. Mostrar caudal de agua según la unidad elegida
+            if (unitAgua === "gal/min") {
+                document.getElementById('resAgua').innerText = caudalAguaGal.toFixed(2);
+            } else {
+                document.getElementById('resAgua').innerText = caudalAguaBbl.toFixed(2);
+            }
+
+            // 5. Mostrar caudal de mezcla seca según la unidad elegida
+            if (unitMezcla === "lbs/min") {
+                document.getElementById('resMezcla').innerText = caudalMezclaLbs.toFixed(2);
+            } else {
+                document.getElementById('resMezcla').innerText = bolsasPorMinuto.toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>
